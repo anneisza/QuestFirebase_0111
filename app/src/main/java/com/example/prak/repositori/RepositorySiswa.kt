@@ -9,6 +9,7 @@ interface RepositorySiswa {
     suspend fun postDataSiswa(siswa: Siswa)
 
     suspend fun getStatusSiswa(id: Long): Siswa?
+    suspend fun editStatusSiswa(id: Long, siswa: Siswa)
 }
 class  FirebaseRepositorySiswa : RepositorySiswa {
     private val db = FirebaseFirestore.getInstance()
@@ -56,5 +57,17 @@ class  FirebaseRepositorySiswa : RepositorySiswa {
             null
         }
     }
+    override suspend fun editStatusSiswa(id: Long, siswa: Siswa) {
+        val docQuery = collection.whereEqualTo("id", id).get().await()
+        val docId = docQuery.documents.firstOrNull()?.id ?:return
+        collection.document(docId).set(
+            mapOf(
+                "id" to siswa.id,
+                "nama" to siswa.nama,
+                "alamat" to siswa.alamat,
+                "telpon" to siswa.telpon
+            )
+        ).await()
 
+    }
 }
