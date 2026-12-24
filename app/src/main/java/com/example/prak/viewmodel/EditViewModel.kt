@@ -18,27 +18,18 @@ class EditViewModel(
     private val repositorySiswa: RepositorySiswa
 ) : ViewModel() {
 
-    private val siswaId: Long = checkNotNull(
-        savedStateHandle.get<Int>(DestinasiEdit.itemIdArg)
-    ).toLong()
-
     var uiStateSiswa by mutableStateOf(UIStateSiswa())
         private set
 
-    var isLoading by mutableStateOf(true)
-        private set
-
-    var isSaving by mutableStateOf(false)
-        private set
-
-    var isDataLoaded by mutableStateOf(false)
-        private set
-
-    var errorMessage by mutableStateOf<String?>(null)
-        private set
+    private val idSiswa: Long =
+        savedStateHandle.get<String>(DestinasiEdit.itemIdArg)?.toLong()
+            ?: error("idSiswa tidak ditemukan di SavedStateHandle")
 
     init {
-        loadSiswa()
+        viewModelScope.launch {
+            uiStateSiswa = repositorySiswa.getSatuSiswa(idSiswa)!!
+                .toUiStateSiswa(true)
+        }
     }
 
     fun loadSiswa() {
