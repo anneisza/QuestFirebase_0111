@@ -46,24 +46,13 @@ class DetailViewModel(
         }
     }
 
-    suspend fun hapusSatuSiswa(): Boolean {
-        if (isDeleting) {
-            return false
-        }
-
-        isDeleting = true
-        errorMessage = null
-
-        return try {
-            repositorySiswa.hapusSatuSiswa(siswaId)
-            true
-        } catch (e: CancellationException) {
-            throw e
+    suspend fun hapusSatuSiswa() {
+        try {
+            repositorySiswa.hapusSatuSiswa(idSiswa)
+            println("Sukses Hapus Data: $idSiswa")
         } catch (e: Exception) {
-            errorMessage = e.localizedMessage ?: "Gagal menghapus data siswa"
-            false
-        } finally {
-            isDeleting = false
+            println("Gagal Hapus Data: ${e.message}")
         }
     }
+
 }
