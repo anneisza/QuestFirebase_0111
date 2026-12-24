@@ -15,6 +15,9 @@ import com.example.prak.view.route.DestinasiDetail
 import com.example.prak.view.route.DestinasiEdit
 import com.example.prak.view.route.DestinasiEntry
 import com.example.prak.view.route.DestinasiHome
+import com.example.prak.view.DetailSiswaScreen
+
+
 
 @Composable
 fun DataSiswaApp(
