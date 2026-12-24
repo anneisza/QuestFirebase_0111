@@ -22,17 +22,11 @@ class DetailViewModel(
     private val repositorySiswa: RepositorySiswa
 ) : ViewModel() {
 
-    private val siswaId: Long = checkNotNull(
-        savedStateHandle.get<Int>(DestinasiDetail.itemIdArg)
-    ).toLong()
+    private val idSiswa: Long =
+        savedStateHandle.get<String>(DestinasiDetail.itemIdArg)?.toLong()
+            ?: error("idSiswa tidak ditemukan di SavedStateHandle")
 
     var statusUIDetail: StatusUIDetail by mutableStateOf(StatusUIDetail.Loading)
-        private set
-
-    var isDeleting by mutableStateOf(false)
-        private set
-
-    var errorMessage by mutableStateOf<String?>(null)
         private set
 
     init {
