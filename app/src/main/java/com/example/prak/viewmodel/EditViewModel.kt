@@ -9,10 +9,8 @@ import androidx.lifecycle.viewModelScope
 import com.example.prak.modeldata.DetailSiswa
 import com.example.prak.modeldata.UIStateSiswa
 import com.example.prak.modeldata.toDataSiswa
-import com.example.prak.modeldata.toDetailSiswa
 import com.example.prak.repositori.RepositorySiswa
 import com.example.prak.view.route.DestinasiEdit
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 class EditViewModel(
