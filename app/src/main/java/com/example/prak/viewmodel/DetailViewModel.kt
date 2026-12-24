@@ -36,19 +36,12 @@ class DetailViewModel(
     fun getSatuSiswa() {
         viewModelScope.launch {
             statusUIDetail = StatusUIDetail.Loading
-            try {
-                val siswa = repositorySiswa.getSatuSiswa(siswaId)
-                if (siswa != null) {
-                    statusUIDetail = StatusUIDetail.Success(siswa)
-                } else {
-                    statusUIDetail = StatusUIDetail.Error("Data siswa tidak ditemukan")
-                }
-            } catch (e: CancellationException) {
-                throw e
+            statusUIDetail = try {
+                StatusUIDetail.Success(satusiswa = repositorySiswa.getSatuSiswa(idSiswa))
+            } catch (e: IOException) {
+                StatusUIDetail.Error
             } catch (e: Exception) {
-                statusUIDetail = StatusUIDetail.Error(
-                    e.localizedMessage ?: "Gagal memuat data siswa"
-                )
+                StatusUIDetail.Error
             }
         }
     }
