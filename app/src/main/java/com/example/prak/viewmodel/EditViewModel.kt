@@ -32,37 +32,13 @@ class EditViewModel(
         }
     }
 
-    fun loadSiswa() {
-        viewModelScope.launch {
-            isLoading = true
-            isDataLoaded = false
-            errorMessage = null
-
-            try {
-                val siswa = repositorySiswa.getSatuSiswa(siswaId)
-                if (siswa != null) {
-                    updateUiState(siswa.toDetailSiswa())
-                    isDataLoaded = true
-                } else {
-                    errorMessage = "Data siswa tidak ditemukan"
-                }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                errorMessage = e.localizedMessage ?: "Gagal mengambil data siswa"
-            } finally {
-                isLoading = false
-            }
-        }
-    }
-
     fun updateUiState(detailSiswa: DetailSiswa) {
         uiStateSiswa = UIStateSiswa(
             detailSiswa = detailSiswa,
             isEntryValid = validasiInput(detailSiswa)
         )
-        errorMessage = null
     }
+
 
     private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa): Boolean {
         return with(uiState) {
