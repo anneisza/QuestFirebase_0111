@@ -9,9 +9,8 @@ import androidx.lifecycle.viewModelScope
 import com.example.prak.modeldata.Siswa
 import com.example.prak.repositori.RepositorySiswa
 import com.example.prak.view.route.DestinasiDetail
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
-
+import java.io.IOException
 sealed interface StatusUIDetail {
     data class Success(val statusiswa: Siswa) : StatusUIDetail
     data object Loading : StatusUIDetail
