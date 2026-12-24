@@ -12,9 +12,9 @@ import com.example.prak.view.route.DestinasiDetail
 import kotlinx.coroutines.launch
 import java.io.IOException
 sealed interface StatusUIDetail {
-    data class Success(val statusiswa: Siswa) : StatusUIDetail
-    data object Loading : StatusUIDetail
-    data class Error(val message: String) : StatusUIDetail
+    data class Success(val satusiswa: Siswa?) : StatusUIDetail
+    object Error : StatusUIDetail
+    object Loading : StatusUIDetail
 }
 
 class DetailViewModel(
